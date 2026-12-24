@@ -1,3 +1,5 @@
+"use client"
+
 import { useState } from "react"
 import { DiffMethod } from "react-diff-viewer-continued"
 

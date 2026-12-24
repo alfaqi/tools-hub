@@ -1,9 +1,9 @@
-import { Link } from "react-router"
+import Link from "next/link"
 
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { TOOLS } from "@/tools/registry"
 
-export function HomePage() {
+export default function HomePage() {
   return (
     <>
       <h1 className="text-2xl font-bold tracking-tight">Tools</h1>
@@ -11,7 +11,7 @@ export function HomePage() {
         {TOOLS.map(({ path, name, description, icon: Icon }) => (
           <li key={path}>
             <Link
-              to={`/${path}`}
+              href={`/${path}`}
               className="block h-full rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <Card className="h-full transition-colors hover:bg-accent">

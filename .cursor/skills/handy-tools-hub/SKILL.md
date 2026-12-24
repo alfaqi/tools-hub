@@ -21,22 +21,24 @@ Do these steps for each change. Do not wait for the user to ask again for the is
 
 ## Add a tool
 
-1. `apps/web/src/tools/<name>/page.tsx` (default export).
-2. Entry in `apps/web/src/tools/registry.ts` (path, name, description, icon).
-3. Privacy copy: runs **in the browser**, **not sent or saved** when accurate for that tool.
+1. `apps/web/src/tools/<name>/page.tsx` (default export, `"use client"` when interactive).
+2. `apps/web/src/app/<name>/page.tsx` re-export plus `metadata.title`.
+3. Entry in `apps/web/src/tools/registry.ts` (path, name, description, icon).
+4. Privacy copy: runs **in the browser**, **not sent or saved** when accurate for that tool.
 
 ## Layout
 
 | Area | Path |
 |------|------|
-| Shell, nav, title | `apps/web/src/layouts/app-layout.tsx` |
-| Routes | `apps/web/src/App.tsx` |
-| Head, favicon | `apps/web/index.html`, `apps/web/public/` |
+| Root layout, metadata | `apps/web/src/app/layout.tsx` |
+| Shell, nav, title | `apps/web/src/layouts/app-shell.tsx` |
+| Routes | `apps/web/src/app/**/page.tsx` |
+| Favicon | `apps/web/public/` |
 | UI | `apps/web/src/components/ui/` |
 
 ## Commands
 
-From repo root: `npm install`, `npm run dev`, `npm test`, `npm run build` (Node.js 22.22+).
+From repo root: `npm install`, `npm run dev`, `npm test`, `npm run build` (Node.js 22.22+). Dev server: http://localhost:3000.
 
 ## Custom workflows
 

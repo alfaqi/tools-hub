@@ -1,3 +1,5 @@
+"use client"
+
 import { PasswordGenerator } from "./components/password-generator"
 
 export default function PasswordGeneratorPage() {

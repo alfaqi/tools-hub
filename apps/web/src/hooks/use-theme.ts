@@ -6,8 +6,7 @@ import { readStorage, writeStorage } from "@/lib/storage"
 
 type Theme = "light" | "dark"
 
-function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light"
+function readTheme(): Theme {
   const saved = readStorage("theme")
   if (saved === "light" || saved === "dark") return saved
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
@@ -16,19 +15,32 @@ function getInitialTheme(): Theme {
 const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | null>(null)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  // null until mount so SSR and the first client render both show "light" UI.
+  const [theme, setTheme] = useState<Theme | null>(null)
+  const resolved = theme ?? "light"
 
   useEffect(() => {
+    setTheme(readTheme())
+  }, [])
+
+  useEffect(() => {
+    if (theme === null) return
     document.documentElement.classList.toggle("dark", theme === "dark")
   }, [theme])
 
   const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark"
-    setTheme(next)
-    writeStorage("theme", next)
+    setTheme((current) => {
+      const next = (current ?? readTheme()) === "dark" ? "light" : "dark"
+      writeStorage("theme", next)
+      return next
+    })
   }
 
-  return createElement(ThemeContext.Provider, { value: { theme, toggleTheme } }, children)
+  return createElement(
+    ThemeContext.Provider,
+    { value: { theme: resolved, toggleTheme } },
+    children,
+  )
 }
 
 export function useTheme() {
